@@ -11,13 +11,13 @@ Native Omarchy 4.5 / 4.6+ Quickshell bar widget providing **Owl** keep-awake con
 - **Zero idle overhead:** Starts zero timers and zero child processes while Owl is off.
 - **Owl — Keep Awake:** Left-click to pick `30m`, `1h`, `2h`, or `∞` (`Stop` to release), or **right-click** the bar icon to quick-toggle indefinite keep-awake on or off. Holds a scoped `org.freedesktop.ScreenSaver` D-Bus inhibitor that releases automatically on timer expiry, stop, idle-service restart, or shell reload without altering your system power configuration.
 - **Horizontal, vertical & transparent bars:** Displays `󰏒 30m` on horizontal bars and compact `󰏒` on vertical bars, following `root.barForeground`, `Commons.Color`, and `Style.duration()` across all Omarchy themes.
-- **Categorized 29-tool quick-launcher + Magpie:** When the `westfarthing` desktop suite is installed, browse and launch tools across **Clipboard**, **Files**, **Windows**, **Input**, **Displays**, and **System**, or open the **Magpie** command palette in one click.
+- **Categorized 29-tool quick-launcher + Magpie (with one-click suite installer):** Browse and launch tools across **Clipboard**, **Files**, **Windows**, **Input**, **Displays**, and **System**, or open the **Magpie** command palette. If `westfarthing` is not installed yet, the popup displays a one-click **Install Westfarthing (30 tools)** button (`install-suite.sh`) that installs the official package or builds the pinned release into `~/.local`.
 - **Live localization & RTL:** Includes English (`en`), Danish (`da`), and mirrored Arabic (`ar`) catalogs via `Commons.Translations`.
 
 ## Dependencies
 
 - **Required for Owl keep-awake:** `python` and `python-gobject` (`PyGObject` / `Gio` D-Bus bindings, preinstalled on standard Omarchy desktops).
-- **Optional for tool quick-launchers:** [`westfarthing`](https://github.com/AdamMcIntosh/westfarthing) (`1.0.0+`) on `PATH` for launching the 29 desktop tools and Magpie command palette from the popup card.
+- **For the 30-tool desktop suite:** [`westfarthing`](https://github.com/AdamMcIntosh/westfarthing) (`1.0.0+`). Click **Install Westfarthing (30 tools)** right inside the popup card (or run `./install-suite.sh`) after enabling the plugin to install all 30 utilities.
 
 ## Installation
 

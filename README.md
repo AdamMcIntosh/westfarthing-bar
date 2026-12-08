@@ -4,6 +4,8 @@
 
 Native Omarchy 4.5 / 4.6+ Quickshell bar widget providing **Owl** keep-awake controls (`30m`, `1h`, `2h`, `∞`) with a live minute countdown and a categorized `PopupCard` quick-launcher for the 30-tool [Westfarthing](https://github.com/AdamMcIntosh/westfarthing) desktop utility suite.
 
+![Timed watch, right-click indefinite toggle, and light/Arabic RTL states](docs/bar-states.png)
+
 ## Features
 
 - **Zero idle overhead:** Starts zero timers and zero child processes while Owl is off.

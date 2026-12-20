@@ -1,0 +1,16 @@
+name: Plugin checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  model:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/model.test.cjs
+      - run: bash -n install-suite.sh tests/run-ui.sh
+      - run: python3 -m json.tool manifest.json > /dev/null
+      - run: git diff --check

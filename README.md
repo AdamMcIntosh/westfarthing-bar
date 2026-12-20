@@ -2,7 +2,7 @@
 
 ![Westfarthing bar widget preview](preview.png)
 
-Native Omarchy 4.5 / 4.6+ Quickshell bar widget providing **Owl** keep-awake controls (`30m`, `1h`, `2h`, `∞`) with a live minute countdown and a categorized `PopupCard` quick-launcher for the 30-tool [Westfarthing](https://github.com/AdamMcIntosh/westfarthing) desktop utility suite.
+Native Omarchy 4.5 / 4.6+ Quickshell bar widget providing **Owl** keep-awake controls (`30m`, `1h`, `2h`, `∞`) with configurable presets, ordered favorites, plugin settings, a live minute countdown, and a categorized `PopupCard` quick-launcher for the 30-tool [Westfarthing](https://github.com/AdamMcIntosh/westfarthing) desktop utility suite.
 
 ![Timed watch, right-click indefinite toggle, and light/Arabic RTL states](docs/bar-states.png)
 
@@ -49,8 +49,69 @@ omarchy plugin disable westfarthing.bar
 omarchy plugin remove westfarthing.bar
 ```
 
-No system files or Omarchy defaults outside your bar layout entry are modified.
+Plugin controls save only their preferences in your bar layout entry. The optional suite installer installs the dependencies and suite described above.
 
 ## License
 
 [MIT](LICENSE)
+
+## Favorites and plugin settings
+
+Open the bar popup and click **☆** beside a tool to add it to **Favorites**.
+Favorites appear above the categories; click **★** to remove one. Open
+**Plugin settings** to:
+
+- Reorder favorites with the up/down arrows.
+- Choose the category shown each time the popup opens.
+- Choose right-click behavior: toggle indefinite Owl (the default), open the
+  popup, open settings, or do nothing.
+- Change the three Owl presets. Each button cycles through 15, 30, 60, 120,
+  and 240 minutes. The indefinite and Stop controls remain available.
+- Hide or show individual tools using the check/minus control. Hiding a tool
+  also removes it from Favorites. This changes only this plugin's launcher;
+  it does not uninstall an app or hide it from the desktop app drawer.
+
+Changes save immediately through Omarchy's `updateEntryInline` settings API.
+Preferences live in the `westfarthing.bar` layout entry in
+`~/.config/omarchy/shell.json`, outside the plugin directory, so updating plugin
+files preserves them. Existing unrelated entry settings are retained. An older
+host without the settings API displays an explanation and disables editing.
+The full Westfarthing suite is not required to configure the plugin.
+
+The entry's optional `preferences` object looks like this (IDs are the stable
+IDs in `BarModel.js`, not translated labels):
+
+```json
+{
+  "favorites": ["bulk-rename", "color-picker"],
+  "hidden": ["registry-preview"],
+  "defaultCategory": "files",
+  "rightClick": "toggle",
+  "presets": [30, 60, 120]
+}
+```
+
+Absent or malformed values fall back to defaults. Unknown and duplicate IDs are
+ignored. Manually configured timer presets accept three whole-minute values
+between 1 and 1440. Preferences never supply executable commands. Settings do
+not start Owl automatically or alter an active Owl timer.
+
+## Development checks
+
+```sh
+node --test tests/model.test.cjs
+omarchy plugin validate .
+# On an Omarchy desktop with Quickshell and QtTest installed:
+tests/run-ui.sh
+BAR_TEST_LANGUAGE=ar tests/run-ui.sh
+BAR_TEST_LANGUAGE=da BAR_TEST_DARK=1 tests/run-ui.sh
+# Full widget persistence and popup check (requires a Wayland desktop):
+BAR_TEST_CASE=widget BAR_TEST_PLATFORM=wayland tests/run-ui.sh
+```
+
+The UI fixtures use isolated windows and mock settings storage; they never
+write the desktop's real preferences or start an Owl inhibitor. The native
+widget check briefly opens a separate popup. Tests cover mouse and keyboard
+controls, favorite ordering and visibility, malformed settings, Qt list
+restoration, preservation of unrelated settings, and settings-write errors.
+The model checks run in CI; desktop checks require the Omarchy shell.

@@ -11,7 +11,7 @@ Native Omarchy 4.5 / 4.6+ Quickshell bar widget providing **Owl** keep-awake con
 - **Zero idle overhead:** Starts zero timers and zero child processes while Owl is off.
 - **Owl — Keep Awake:** Left-click to pick `30m`, `1h`, `2h`, or `∞` (`Stop` to release), or **right-click** the bar icon to quick-toggle indefinite keep-awake on or off. Holds a scoped `org.freedesktop.ScreenSaver` D-Bus inhibitor that releases automatically on timer expiry, stop, idle-service restart, or shell reload without altering your system power configuration.
 - **Horizontal, vertical & transparent bars:** Displays `󰏒 30m` on horizontal bars and compact `󰏒` on vertical bars, following `root.barForeground`, `Commons.Color`, and `Style.duration()` across all Omarchy themes.
-- **Categorized 29-tool quick-launcher + Magpie (with one-click suite installer):** Browse and launch tools across **Clipboard**, **Files**, **Windows**, **Input**, **Displays**, and **System**, or open the **Magpie** command palette. If `westfarthing` is not installed yet, the popup displays an **Install Westfarthing (30 tools)** button (`install-suite.sh`) that installs the official package or builds the pinned release into `~/.local` without modifying shell plugins or your dock (optional Firefly app-drawer dock integration is offered separately as a default-No opt-in and preserves any existing Firefly files).
+- **Categorized 29-tool quick-launcher + Magpie (with one-click suite installer):** Browse and launch tools across **Clipboard**, **Files**, **Windows**, **Input**, **Displays**, and **System**, or open the **Magpie** command palette. If `westfarthing` is not installed yet, the popup displays an **Install Westfarthing (30 tools)** button (`install-suite.sh`) that installs the official package or builds the pinned source snapshot into `~/.local` without modifying shell plugins or your dock (optional Firefly app-drawer dock integration is offered separately as a default-No opt-in and preserves any existing Firefly files).
 - **Live localization & RTL:** Includes English (`en`), Danish (`da`), and mirrored Arabic (`ar`) catalogs via `Commons.Translations`.
 
 ## Dependencies
@@ -115,3 +115,18 @@ widget check briefly opens a separate popup. Tests cover mouse and keyboard
 controls, favorite ordering and visibility, malformed settings, Qt list
 restoration, preservation of unrelated settings, and settings-write errors.
 The model checks run in CI; desktop checks require the Omarchy shell.
+
+## Bowerbird saved profiles
+
+The popup's **Bowerbird — Saved profiles** button opens the full application's
+Profiles page directly. The updated suite can bundle wallpaper files, custom
+launcher entries, Hyprland keyboard shortcuts, and a selected WoW version's
+`WTF` and `Interface` folders. The app provides export/import, reviewed file
+restoration, backups, and undo. Choose the WoW version folder in Bowerbird and
+close WoW before saving/restoring. File bundles may contain private account and
+addon data; restoring shortcuts/addons requires a trust confirmation.
+
+This feature lives in the full app; updating only this plugin does not upgrade
+an already installed suite. See the suite's desktop-settings guide for bundle
+limits and restore behavior. The source installer pins a suite commit containing
+this support. The plugin keeps no copies of WoW files or credentials.

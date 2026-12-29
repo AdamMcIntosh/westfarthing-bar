@@ -387,6 +387,17 @@ BarWidget {
           onSave: function(value) { root.savePreferences(value) }
         }
 
+        Button {
+          objectName: "bowerbirdProfiles"
+          visible: !root.settingsOpen && root.suiteInstalled
+          width: parent.width
+          focusable: true
+          bordered: true
+          text: BarModel.plain(translations.t("action.profiles"))
+          tooltipText: BarModel.plain(translations.t("profiles.hint"))
+          onClicked: root.launchTool({ argv: ["westfarthing", "--settings", "--settings-profiles"] })
+        }
+
         // Owl — Keep Awake control card
         Rectangle {
           visible: !root.settingsOpen

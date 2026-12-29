@@ -73,5 +73,7 @@
   "favorites.up": "Flyt %1 op",
   "favorites.down": "Flyt %1 ned",
   "tools.empty": "Ingen synlige værktøjer i denne kategori. Skift synlighed i pluginindstillingerne.",
-  "owl.minutes": "%1 min"
+  "owl.minutes": "%1 min",
+  "action.profiles": "Bowerbird — Gemte profiler",
+  "profiles.hint": "Gem baggrundsfiler, program- og tastaturgenveje samt WoW-indstillinger og tilføjelser. Kræver den opdaterede Westfarthing-pakke."
 }

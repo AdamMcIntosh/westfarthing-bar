@@ -73,5 +73,7 @@
   "favorites.up": "Move %1 up",
   "favorites.down": "Move %1 down",
   "tools.empty": "No visible tools in this category. Change visibility in Plugin settings.",
-  "owl.minutes": "%1 min"
+  "owl.minutes": "%1 min",
+  "action.profiles": "Bowerbird — Saved profiles",
+  "profiles.hint": "Save wallpaper files, launcher and keyboard shortcuts, and WoW settings and addons. Requires the updated Westfarthing suite."
 }
